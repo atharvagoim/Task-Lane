@@ -6,3 +6,7 @@ const db = await MongoMemoryServer.create();
 process.env.MONGODB_URI = db.getUri('tasklane');
 process.env.JWT_SECRET ||= randomBytes(48).toString('hex');
 await import('../src/index.js');
+
+const { DEMO, seedDemo } = await import('../src/demo.js');
+await seedDemo();
+console.log(`Demo login: ${DEMO.email} / ${DEMO.password}`);

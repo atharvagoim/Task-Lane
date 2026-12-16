@@ -59,7 +59,21 @@ npm run dev             # http://localhost:5173
 
 Open http://localhost:5173.
 
-No MongoDB installed? Run `npm run dev:memory` in `server` for a temporary database (data is lost on stop).
+No MongoDB installed? Run `npm run dev:memory` in `server` for a temporary database (data is lost on stop). It includes the demo account below.
+
+### Demo account
+
+Run this in `server` to add a demo login with 18 sample tasks to your database:
+
+```bash
+npm run seed:demo
+```
+
+| Email | Password |
+|---|---|
+| `demo@example.com` | `tasklane-demo` |
+
+Run it again at any time to reset the demo account and its due dates. Other accounts are not changed. Anyone can read this login here, so keep private tasks out of it.
 
 ### Environment variables (`server/.env`)
 
@@ -109,6 +123,7 @@ client/src/
 server/src/
   routes/         auth, tasks, ai
   models.js       User, Task and Chat
+  demo.js         demo account and sample tasks
   http.js         sessions and validation
   provider.js     the only code that calls the AI provider
 client/test/, server/test/
