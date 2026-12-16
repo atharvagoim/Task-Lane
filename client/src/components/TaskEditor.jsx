@@ -34,16 +34,14 @@ export default function TaskEditor({ task, aiEnabled, onSave, onDelete, onCancel
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.target));
     if (!data.dueAt) return setError('Choose a due date and time');
-    const number = (v) => (v ? Number(v) : null);
     try {
       await onSave({
         title: data.title,
         description,
         priority: data.priority,
         dueAt: new Date(data.dueAt).toISOString(),
-        // Set by AI quick add and kept as it is when editing. Used for deadline warnings.
+        // Set by AI quick add and kept as it is when editing.
         ...(!task._id && { estimateMinutes: task.estimateMinutes ?? null }),
-        ...(task._id && { actualMinutes: number(data.actualMinutes) }),
       });
     } catch (e) {
       setError(e.message);
@@ -77,7 +75,6 @@ export default function TaskEditor({ task, aiEnabled, onSave, onDelete, onCancel
         </select>
       </label>
       <DateTimePicker name="dueAt" label="Due date and time" defaultValue={task.dueAt} />
-      {task._id && <label>Actual minutes spent<input name="actualMinutes" type="number" min="1" max="100000" defaultValue={task.actualMinutes ?? ''} /></label>}
 
       {error && <p className="error" role="alert">{error}</p>}
       <div className="row">
