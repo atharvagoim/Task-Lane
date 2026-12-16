@@ -11,7 +11,6 @@ const userSchema = new mongoose.Schema(
     passwordHash: { type: String, required: true, select: false },
     // Bumped on password change so that older sessions stop working.
     tokenVersion: { type: Number, default: 0 },
-    dailyHours: { type: Number, default: 4 },
   },
   { timestamps: true },
 );
@@ -25,8 +24,6 @@ const taskSchema = new mongoose.Schema(
     dueAt: { type: Date, required: true },
     completed: { type: Boolean, default: false },
     completedAt: { type: Date, default: null },
-    estimateMinutes: { type: Number, default: null },
-    actualMinutes: { type: Number, default: null },
     postponeCount: { type: Number, default: 0 },
     subtasks: [{ _id: false, title: String, done: { type: Boolean, default: false } }],
   },

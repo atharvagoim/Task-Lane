@@ -110,7 +110,6 @@ server/src/
   routes/         auth, tasks, ai
   models.js       User, Task and Chat
   http.js         sessions and validation
-  estimate.js     time estimate calculations (not shown in the app)
   provider.js     the only code that calls the AI provider
 client/test/, server/test/
 ```

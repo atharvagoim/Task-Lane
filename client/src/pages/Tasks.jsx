@@ -152,7 +152,6 @@ export default function Tasks({ user }) {
       description: r.description,
       priority: r.priority,
       dueAt: new Date(r.dueLocal),
-      estimateMinutes: r.estimateMinutes,
       fromQuick: true,
       key: Date.now(),
     });

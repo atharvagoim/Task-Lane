@@ -3,16 +3,12 @@ import mongoose from 'mongoose';
 import { z } from 'zod';
 import { Chat, Task } from '../models.js';
 import { HttpError, parse, requireAuth } from '../http.js';
-import { paceFactor, atRisk } from '../estimate.js';
 
-const minutes = z.number().int().min(1).max(100_000).nullable();
 const fields = {
   title: z.string().trim().min(1).max(150),
   description: z.string().trim().max(2000),
   priority: z.enum(['low', 'medium', 'high']),
   dueAt: z.string().datetime({ offset: true }).pipe(z.coerce.date()),
-  estimateMinutes: minutes,
-  actualMinutes: minutes,
   subtasks: z.array(z.object({ title: z.string().trim().min(1).max(150), done: z.boolean().default(false) })).max(20),
 };
 const optional = Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, v.optional()]));
@@ -82,30 +78,18 @@ export function taskRoutes() {
     const owner = req.user._id;
     const now = new Date();
     const count = (status) => Task.countDocuments({ owner, ...statusFilter(status, now) });
-    const [pending, completed, overdue, upcoming, history, open, deadlines] = await Promise.all([
+    const [pending, completed, overdue, upcoming, deadlines] = await Promise.all([
       count('pending'),
       count('completed'),
       count('overdue'),
       count('upcoming'),
-      Task.find({ owner, completed: true, actualMinutes: { $gt: 0 }, estimateMinutes: { $gt: 0 } })
-        .sort({ completedAt: -1 })
-        .limit(30),
-      Task.find({ owner, completed: false, dueAt: { $gt: now }, estimateMinutes: { $gt: 0 } })
-        .sort({ dueAt: 1 })
-        .limit(200),
       // Overdue, or due within a day.
       Task.find({ owner, completed: false, dueAt: { $lt: new Date(now.getTime() + 86_400_000) } })
         .select('title dueAt')
         .sort({ dueAt: -1 })
         .limit(50),
     ]);
-    const pace = paceFactor(history);
-    res.json({
-      counts: { pending, completed, overdue, upcoming },
-      pace,
-      deadlines: deadlines.reverse(),
-      risks: atRisk(open, pace.factor, req.user.dailyHours, now),
-    });
+    res.json({ counts: { pending, completed, overdue, upcoming }, deadlines: deadlines.reverse() });
   });
 
   // Short task summaries for the calendar.

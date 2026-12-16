@@ -16,7 +16,7 @@ before(async () => {
   const { createApp } = await import('../src/app.js');
   const model = async (messages) => {
     sent.push(messages);
-    return { title: 'Report', dueLocal: '2030-01-02T18:00', priority: 'high', description: 'For DBMS', estimateMinutes: 'a while' };
+    return { title: 'Report', dueLocal: '2030-01-02T18:00', priority: 'high', description: 'For DBMS' };
   };
   const ask = async (messages) => {
     sent.push(messages);
@@ -130,11 +130,11 @@ test('AI quick add sends only the note, and needs a session', async () => {
   assert.ok(!JSON.stringify(sent.at(-1)).includes('Very private'));
 });
 
-test('AI quick add returns the extra details and drops an unusable estimate', async () => {
+test('AI quick add returns the details of the task', async () => {
   const user = await signUp('ivan@example.com');
   const { body } = await user.post('/api/ai/quick-add', { text: 'report friday', localNow: 'now' });
   assert.deepEqual(body.result, {
-    title: 'Report', dueLocal: '2030-01-02T18:00', priority: 'high', description: 'For DBMS', estimateMinutes: null,
+    title: 'Report', dueLocal: '2030-01-02T18:00', priority: 'high', description: 'For DBMS',
   });
 });
 

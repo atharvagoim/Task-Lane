@@ -40,8 +40,6 @@ export default function TaskEditor({ task, aiEnabled, onSave, onDelete, onCancel
         description,
         priority: data.priority,
         dueAt: new Date(data.dueAt).toISOString(),
-        // Set by AI quick add and kept as it is when editing.
-        ...(!task._id && { estimateMinutes: task.estimateMinutes ?? null }),
       });
     } catch (e) {
       setError(e.message);
