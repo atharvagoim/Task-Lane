@@ -17,7 +17,7 @@ after(async () => {
 });
 
 test('the demo account can log in, resets cleanly, and leaves other accounts alone', async () => {
-  const { createApp } = await import('../src/app.js');
+  const { createApp } = await import('../src/create-app.js');
   const { DEMO, seedDemo } = await import('../src/demo.js');
   const { Chat, Task, User } = await import('../src/models.js');
   const other = await User.create({ name: 'Other', email: 'other@example.com', passwordHash: 'x' });

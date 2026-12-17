@@ -4,6 +4,9 @@ import BirthDate from '../components/BirthDate.jsx';
 import Icon from '../components/Icon.jsx';
 import Scene from '../components/Scene.jsx';
 
+// Same login as server/src/demo.js.
+const DEMO = { email: 'demo@example.com', password: 'tasklane-demo' };
+
 function Password({ registering }) {
   const [shown, setShown] = useState(false);
   return (
@@ -35,6 +38,13 @@ export default function Auth({ onSignIn }) {
     setError('');
     setStarted(true);
     requestAnimationFrame(() => heading.current?.focus()); // not an input, which would open the keyboard
+  };
+
+  const fillDemo = (event) => {
+    const { email, password } = event.currentTarget.form.elements;
+    email.value = DEMO.email;
+    password.value = DEMO.password;
+    setError('');
   };
 
   const submit = async (event) => {
@@ -84,6 +94,7 @@ export default function Auth({ onSignIn }) {
             {registering ? 'Already have an account?' : 'Don’t have an account?'}{' '}
             <button type="button" className="link" onClick={() => open(registering ? 'login' : 'register')}>{registering ? 'Sign In' : 'Sign Up'}</button>
           </p>
+          {!registering && <button type="button" className="link demo" onClick={fillDemo}>Use demo login</button>}
         </form>
       </section>
     </div>

@@ -13,7 +13,7 @@ const sent = [];
 before(async () => {
   db = await MongoMemoryServer.create();
   await mongoose.connect(db.getUri());
-  const { createApp } = await import('../src/app.js');
+  const { createApp } = await import('../src/create-app.js');
   const model = async (messages) => {
     sent.push(messages);
     return { title: 'Report', dueLocal: '2030-01-02T18:00', priority: 'high', description: 'For DBMS' };

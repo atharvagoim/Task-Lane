@@ -73,7 +73,7 @@ npm run seed:demo
 |---|---|
 | `demo@example.com` | `tasklane-demo` |
 
-Run it again at any time to reset the demo account and its due dates. Other accounts are not changed. Anyone can read this login here, so keep private tasks out of it.
+On the login page, "Use demo login" fills these in for you. Run the command again at any time to reset the demo account and its due dates. Other accounts are not changed. Anyone can read this login here, so keep private tasks out of it.
 
 ### Environment variables (`server/.env`)
 
@@ -97,6 +97,17 @@ cd ../server && npm install && NODE_ENV=production npm start
 ```
 
 The API then serves the built React app on the same address. Serve it over HTTPS.
+
+### Deploy on Vercel
+
+[vercel.json](vercel.json) deploys both parts as one project on one address: `/api` goes to the server and everything else to the client.
+
+1. In MongoDB Atlas, open Network Access and allow `0.0.0.0/0`, because Vercel has no fixed IP address. Use a strong database password.
+2. On Vercel, import this repository and keep the root directory as it is.
+3. Add these environment variables: `MONGODB_URI`, `JWT_SECRET` (a new one, not your local one), and `AI_API_KEY`, `AI_BASE_URL` and `AI_MODEL` for AI. Leave out `PORT` and `NODE_ENV`.
+4. Deploy.
+
+To try it locally, run `npx vercel dev` in the project folder. On Windows it needs Developer Mode or an administrator terminal. `npm run dev` works without Vercel.
 
 ### Tests
 

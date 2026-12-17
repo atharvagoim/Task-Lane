@@ -1,8 +1,6 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
-import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { authRoutes } from './routes/auth.js';
 import { taskRoutes } from './routes/tasks.js';
 import { aiRoutes } from './routes/ai.js';
@@ -26,13 +24,6 @@ export function createApp(options = {}) {
   app.use('/api/tasks', taskRoutes());
   app.use('/api/ai', aiRoutes(options.ai));
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
-
-  // In production the API also serves the built React app.
-  const dist = fileURLToPath(new URL('../../client/dist', import.meta.url));
-  if (existsSync(dist)) {
-    app.use(express.static(dist));
-    app.get('/{*path}', (_req, res) => res.sendFile('index.html', { root: dist }));
-  }
 
   app.use((err, _req, res, _next) => {
     const status = err.status || 500;

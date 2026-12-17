@@ -539,6 +539,7 @@ dialog.ask { width: min(720px, 94vw); }
 .password .icon:hover:not(:disabled) { background: none; color: var(--ink); }
 .auth .accent { min-height: 54px; font-size: 16px; }
 .auth .submit { margin-top: 4px; }
+.auth .demo { align-self: center; margin-top: -10px; }
 .switch-mode { text-align: center; }
 
 /* The picture moves a little. */
