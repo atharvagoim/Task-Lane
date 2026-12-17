@@ -1,6 +1,7 @@
 # Tasklane
 
 A personal to-do app with AI built in. Describe a task in your own words, see what is due, and ask AI for help with any task. Each user can see and change only their own tasks.
+App: https://task-lane-two.vercel.app
 
 ![Tasklane dashboard on a laptop](screenshots/dashboard.png)
 
